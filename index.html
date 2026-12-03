@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ImageTools – Resize, Crop, Compress & Convert</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#171923;--muted:#667085;--line:#e1e5ed;--accent:#2563eb;--accentText:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:960px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:20px;overflow-x:auto}
+.logo{font-size:19px;font-weight:800;white-space:nowrap}.logo b{color:var(--accent)}
+nav{display:flex;gap:5px}button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:var(--accentText);font:600 15px system-ui;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}nav button{background:transparent;color:var(--muted)}nav button.active{background:#eaf0ff;color:var(--accent)}
+main{max-width:780px;margin:auto;padding:30px 16px 45px}h1{text-align:center;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 8px}
+.sub{text-align:center;color:var(--muted);margin:0 0 24px}
+.drop{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:30px 15px;text-align:center}
+.drop.over{border-color:var(--accent);background:#edf3ff}.drop p{color:var(--muted);font-size:14px;margin:10px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.opts[hidden],[hidden]{display:none!important}.sec{display:contents}
+label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:135px;color:var(--muted);font-size:13px}
+label.chk{flex-direction:row;align-items:center;flex:none;padding-bottom:9px}
+select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:16px system-ui}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;width:100%}.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0}
+.preview{background:#f0f1f4;border-radius:9px;padding:10px;text-align:center}.preview img{max-width:100%;max-height:280px;object-fit:contain}
+.filename{font-weight:650;overflow-wrap:anywhere;margin:9px 0 4px}.meta{font-size:13px;color:var(--muted)}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.item-actions button{padding:8px 13px;font-size:14px}
+.note{text-align:center;color:var(--muted);font-size:13px}.features{max-width:960px;margin:auto;padding:10px 16px 40px}
+.features h2{text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px}.feature p{margin:4px 0 0;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.crop-modal{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
+.crop-panel{background:var(--card);border-radius:15px;padding:14px;max-width:96vw;max-height:95vh;overflow:auto}
+.crop-panel p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.stage{position:relative;display:inline-block;max-width:90vw;line-height:0;touch-action:none}
+.stage img{display:block;max-width:90vw;max-height:65vh;user-select:none;pointer-events:none}
+.selection{position:absolute;border:2px solid white;box-shadow:0 0 0 9999px #0008;left:10%;top:10%;width:80%;height:80%;touch-action:none}
+.handle{position:absolute;width:18px;height:18px;background:var(--accent);border:2px solid white;border-radius:50%}
+.handle.nw{left:-9px;top:-9px}.handle.ne{right:-9px;top:-9px}.handle.sw{left:-9px;bottom:-9px}.handle.se{right:-9px;bottom:-9px}
+@media(prefers-color-scheme:dark){:root{--bg:#101319;--card:#1b2029;--text:#edf0f6;--muted:#a1aaba;--line:#303846;--accent:#6b94ff;--accentText:#101727}nav button.active{background:#263653;color:#9bb7ff}.drop.over{background:#1c2b46}.preview{background:#252b35}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">Image<b>Tools</b></div><nav id="nav">
+<button data-tab="resize" class="active">Resize</button><button data-tab="crop">Crop</button><button data-tab="compress">Compress</button><button data-tab="convert">Convert</button>
+</nav></div></header>
+<main>
+<h1 id="title">Image Resizer</h1><p class="sub" id="subtitle">Resize images online for free.</p>
+<div class="drop" id="drop"><button id="choose">Select Images</button><p>or drag and drop images here</p><input id="files" type="file" accept="image/*" multiple hidden></div>
+<div class="opts" id="options" hidden>
+<div class="sec" data-for="resize">
+<label>Resize by<select id="mode"><option value="pixels">Pixels</option><option value="percent">Percentage</option></select></label>
+<label data-pixel>Width (px)<input id="width" type="number" min="1" max="8000" placeholder="Auto"></label>
+<label data-pixel>Height (px)<input id="height" type="number" min="1" max="8000" placeholder="Auto"></label>
+<label class="chk" data-pixel><input id="lock" type="checkbox" checked> Keep aspect ratio</label>
+<label data-percent hidden>Scale (%)<input id="percent" type="number" min="1" max="400" value="50"></label>
+</div>
+<div class="sec" data-for="crop">
+<label>Crop ratio<select id="ratio"><option value="">Free crop</option><option>1:1</option><option>4:3</option><option>3:2</option><option>16:9</option><option>3:4</option><option>2:3</option><option>9:16</option></select></label>
+<label>Auto crop focus<select id="focus"><option value="0">Top / Left</option><option value=".5" selected>Center</option><option value="1">Bottom / Right</option></select></label>
+</div>
+<div class="sec" data-for="compress">
+<label>Output format<select id="compressFormat"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>
+</div>
+<div class="sec" data-for="convert">
+<label>Convert to<select id="format"><option value="image/png">PNG</option><option value="image/jpeg" selected>JPG</option><option value="image/webp">WebP</option></select></label>
+</div>
+<label id="qualityWrap">Quality: <span id="qualityValue">80</span>%<input id="quality" type="range" min="10" max="100" value="80"></label>
+<div class="actions"><button id="process" style="flex:1">Resize Images</button><button class="ghost" id="close">Done</button></div>
+</div>
+<div id="results"></div><p class="note" id="status">Your images stay on your device; nothing is uploaded.</p>
+</main>
+<section class="features"><h2>Why use ImageTools?</h2><div class="grid">
+<div class="feature"><b>Private</b><p>Images are processed locally in your browser.</p></div>
+<div class="feature"><b>Fast</b><p>Process multiple images on your own device.</p></div>
+<div class="feature"><b>Simple</b><p>Choose a tool, set options and save the result.</p></div>
+<div class="feature"><b>Free</b><p>No account, watermark or installation required.</p></div>
+</div></section><footer>ImageTools · Runs locally in your browser</footer>
+<div class="crop-modal" id="cropModal" hidden><div class="crop-panel">
+<p>Drag inside the selection to move it. Drag a corner to resize it.</p><div class="stage" id="stage"><img id="cropImage" alt=""><div class="selection" id="selection"><i class="handle nw" data-h="nw"></i><i class="handle ne" data-h="ne"></i><i class="handle sw" data-h="sw"></i><i class="handle se" data-h="se"></i></div></div>
+<div class="actions"><button id="applyCrop">Apply crop</button><button class="ghost" id="resetCrop">Reset</button><button class="ghost" id="cancelCrop">Cancel</button></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const configs={
+resize:{title:"Image Resizer",sub:"Resize images online for free.",button:"Resize Images",suffix:"-resized"},
+crop:{title:"Crop Image",sub:"Crop to a ratio or select the area you want.",button:"Crop Images",suffix:"-cropped"},
+compress:{title:"Image Compressor",sub:"Make image files smaller while keeping good quality.",button:"Compress Images",suffix:"-compressed"},
+convert:{title:"Image Converter",sub:"Convert images between PNG, JPG and WebP.",button:"Convert Images",suffix:"-converted"}
+};
+let tab="resize",items=[],cropIndex=-1,selection={x:.1,y:.1,w:.8,h:.8},pointer=null;
+const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+function size(n){return n>=1048576?(n/1048576).toFixed(2)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function setTab(t){
+ tab=t;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+ $("title").textContent=configs[t].title;$("subtitle").textContent=configs[t].sub;$("process").textContent=configs[t].button;
+ document.querySelectorAll(".sec").forEach(e=>e.hidden=e.dataset.for!==t);
+ syncOptions();items.forEach(i=>{i.output=null;i.error=""});$("options").hidden=!items.length;render();
+}
+function syncOptions(){
+ const pixel=$("mode").value==="pixels";
+ document.querySelectorAll("[data-pixel]").forEach(e=>e.hidden=tab!=="resize"||!pixel);
+ document.querySelectorAll("[data-percent]").forEach(e=>e.hidden=tab!=="resize"||pixel);
+ $("qualityWrap").hidden=!(tab==="compress"||(tab==="convert"&&$("format").value!=="image/png"));
+}
+function addFiles(files){
+ for(const file of files){if(!file.type.startsWith("image/"))continue;
+ const url=URL.createObjectURL(file),item={file,url,output:null,error:"",rect:null,w:0,h:0};
+ items.push(item);const im=new Image();im.onload=()=>{item.w=im.naturalWidth;item.h=im.naturalHeight;render()};im.src=url;
+ }
+ if(items.length)$("options").hidden=false;render();
+}
+function dimensions(it){
+ let sx=0,sy=0,sw=it.w,sh=it.h;
+ if(tab==="crop"){
+  if(it.rect){sx=Math.round(it.rect.x*it.w);sy=Math.round(it.rect.y*it.h);sw=Math.max(1,Math.round(it.rect.w*it.w));sh=Math.max(1,Math.round(it.rect.h*it.h));}
+  else if($("ratio").value){
+   const [a,b]=$("ratio").value.split(":").map(Number),ar=a/b,focus=+$("focus").value;
+   if(sw/sh>ar){const nw=Math.round(sh*ar);sx=Math.round((sw-nw)*focus);sw=nw}
+   else{const nh=Math.round(sw/ar);sy=Math.round((sh-nh)*focus);sh=nh}
+  }
+ }
+ let tw=sw,th=sh;
+ if(tab==="resize"){
+  if($("mode").value==="percent"){const p=Math.max(1,+$("percent").value||100)/100;tw=Math.round(sw*p);th=Math.round(sh*p)}
+  else{const w=+$("width").value||0,h=+$("height").value||0;
+   if(w&&h){if($("lock").checked){const k=Math.min(w/sw,h/sh);tw=Math.round(sw*k);th=Math.round(sh*k)}else{tw=w;th=h}}
+   else if(w){tw=w;th=Math.round(sh*w/sw)}else if(h){th=h;tw=Math.round(sw*h/sh)}
+  }
+ }
+ return {sx,sy,sw,sh,tw:Math.max(1,Math.min(8000,tw)),th:Math.max(1,Math.min(8000,th))};
+}
+function render(){
+ const root=$("results");root.replaceChildren();
+ items.forEach((it,index)=>{
+  const card=document.createElement("div");card.className="item";
+  const pv=document.createElement("div");pv.className="preview";const im=document.createElement("img");im.src=it.url;im.alt="Preview";pv.append(im);
+  const name=document.createElement("div");name.className="filename";name.textContent=it.file.name;
+  const meta=document.createElement("div");meta.className="meta";
+  if(it.error)meta.textContent=it.error;
+  else if(it.output)meta.textContent=`${size(it.file.size)} → ${size(it.output.blob.size)} · ${it.output.w} × ${it.output.h} · ${ext[it.output.type].toUpperCase()}`;
+  else if(it.w){const d=dimensions(it);meta.textContent=`Original: ${it.w} × ${it.h} · Output: ${d.tw} × ${d.th} · ${size(it.file.size)}`}
+  const actions=document.createElement("div");actions.className="item-actions";
+  if(tab==="crop"){const c=document.createElement("button");c.className="ghost";c.textContent=it.rect?"Adjust crop":"Select crop";c.onclick=()=>openCrop(index);actions.append(c)}
+  if(it.output){const s=document.createElement("button");s.textContent="Download";s.onclick=()=>download(it);actions.append(s)}
+  const rm=document.createElement("button");rm.className="ghost";rm.textContent="Remove";rm.onclick=()=>{URL.revokeObjectURL(it.url);items.splice(index,1);$("options").hidden=!items.length;render()};actions.append(rm);
+  card.append(pv,name,meta,actions);root.append(card);
+ });
+}
+function outputType(it){if(tab==="convert")return $("format").value;if(tab==="compress")return $("compressFormat").value;return it.file.type==="image/jpeg"||it.file.type==="image/png"||it.file.type==="image/webp"?it.file.type:"image/png"}
+function processOne(it){
+ return new Promise(resolve=>{
+  const img=new Image();img.onload=()=>{
+   const d=dimensions(it),type=outputType(it),canvas=document.createElement("canvas");canvas.width=d.tw;canvas.height=d.th;
+   const ctx=canvas.getContext("2d");if(type==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,d.tw,d.th)}
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(img,d.sx,d.sy,d.sw,d.sh,0,0,d.tw,d.th);
+   const q=(tab==="compress"||tab==="convert")?+$("quality").value/100:.92;
+   canvas.toBlob(blob=>{if(blob){it.output={blob,type:blob.type,w:d.tw,h:d.th};it.error=""}else{it.output=null;it.error="Could not create this image format."}resolve()},type,q);
+  };img.onerror=()=>{it.error="Could not read this image.";resolve()};img.src=it.url;
+ });
+}
+function download(it){
+ const base=it.file.name.replace(/\.[^.]+$/,"")||"image",filename=base+configs[tab].suffix+"."+ext[it.output.type];
+ const url=URL.createObjectURL(it.output.blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$("process").onclick=async()=>{
+ if(!items.length)return;const b=$("process");b.disabled=true;b.textContent="Processing…";
+ for(const it of items)await processOne(it);
+ b.disabled=false;b.textContent=configs[tab].button;$("options").hidden=true;render();
+ const ready=items.filter(i=>i.output).length;$("status").textContent=`Finished: ${ready} of ${items.length} image(s) processed. Tap Download on each result.`;
+};
+$("choose").onclick=()=>$("files").click();$("files").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+$("nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(b)setTab(b.dataset.tab)};
+$("mode").onchange=()=>{syncOptions();render()};$("format").onchange=syncOptions;
+$("quality").oninput=()=>$("qualityValue").textContent=$("quality").value;
+$("close").onclick=()=>$("options").hidden=true;
+["width","height","percent","ratio","focus","lock","compressFormat"].forEach(id=>$(id).addEventListener("input",render));
+$("drop").addEventListener("dragover",e=>{e.preventDefault();$("drop").classList.add("over")});
+$("drop").addEventListener("dragleave",()=>$("drop").classList.remove("over"));
+$("drop").addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");addFiles(e.dataTransfer.files)});
+
+/* Crop selection editor */
+function cropRatio(){const v=$("ratio").value;if(!v)return null;const [a,b]=v.split(":").map(Number);return a/b}
+function initialSelection(){
+ const ar=cropRatio();if(!ar)return{x:.1,y:.1,w:.8,h:.8};
+ const W=$("cropImage").naturalWidth,H=$("cropImage").naturalHeight;let w=1,h=W/(H*ar);
+ if(h>1){h=1;w=H*ar/W}return{x:(1-w)/2,y:(1-h)/2,w,h};
+}
+function paintSelection(){const s=$("selection");s.style.left=selection.x*100+"%";s.style.top=selection.y*100+"%";s.style.width=selection.w*100+"%";s.style.height=selection.h*100+"%"}
+function openCrop(index){
+ cropIndex=index;const it=items[index];$("cropImage").src=it.url;$("cropModal").hidden=false;
+ $("cropImage").onload=()=>{selection=it.rect?{...it.rect}:initialSelection();paintSelection()};
+}
+function closeCrop(){$("cropModal").hidden=true;pointer=null}
+$("ratio").onchange=()=>{if(!$("cropModal").hidden){selection=initialSelection();paintSelection()}render()};
+$("selection").addEventListener("pointerdown",e=>{
+ e.preventDefault();const r=$("stage").getBoundingClientRect(),handle=e.target.dataset.h;
+ pointer={id:e.pointerId,startX:e.clientX,startY:e.clientY,rect:{...selection},handle:handle||"move",stage:r};
+ $("selection").setPointerCapture(e.pointerId);
+});
+$("selection").addEventListener("pointermove",e=>{
+ if(!pointer||pointer.id!==e.pointerId)return;
+ const r=pointer.rect,dx=(e.clientX-pointer.startX)/pointer.stage.width,dy=(e.clientY-pointer.startY)/pointer.stage.height,ar=cropRatio();
+ let x=r.x,y=r.y,w=r.w,h=r.h;
+ if(pointer.handle==="move"){x=Math.max(0,Math.min(1-w,r.x+dx));y=Math.max(0,Math.min(1-h,r.y+dy))}
+ else{
+  let left=r.x,top=r.y,right=r.x+r.w,bottom=r.y+r.h;
+  if(pointer.handle.includes("w"))left=Math.max(0,Math.min(right-.03,r.x+dx));
+  if(pointer.handle.includes("e"))right=Math.max(left+.03,Math.min(1,r.x+r.w+dx));
+  if(pointer.handle.includes("n"))top=Math.max(0,Math.min(bottom-.03,r.y+dy));
+  if(pointer.handle.includes("s"))bottom=Math.max(top+.03,Math.min(1,r.y+r.h+dy));
+  if(ar){
+   let nw=right-left,nh=bottom-top;
+   if(nw/nh>ar){nw=nh*ar}else{nh=nw/ar}
+   if(pointer.handle.includes("w"))left=right-nw;else right=left+nw;
+   if(pointer.handle.includes("n"))top=bottom-nh;else bottom=top+nh;
+   if(left<0){right-=left;left=0}if(top<0){bottom-=top;top=0}
+   if(right>1){left-=right-1;right=1}if(bottom>1){top-=bottom-1;bottom=1}
+  }
+  x=left;y=top;w=right-left;h=bottom-top;
+ }
+ selection={x,y,w,h};paintSelection();
+});
+$("selection").addEventListener("pointerup",()=>pointer=null);$("selection").addEventListener("pointercancel",()=>pointer=null);
+$("applyCrop").onclick=()=>{if(cropIndex>=0){items[cropIndex].rect={...selection};items[cropIndex].output=null;render()}closeCrop()};
+$("resetCrop").onclick=()=>{selection=initialSelection();paintSelection()};
+$("cancelCrop").onclick=closeCrop;
+setTab("resize");
+</script>
+</body>
+</html>
