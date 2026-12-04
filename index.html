@@ -51,11 +51,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 <div class="drop" id="drop"><button id="choose">Select Images</button><p>or drag and drop images here</p><input id="files" type="file" accept="image/*" multiple hidden></div>
 <div class="opts" id="options" hidden>
 <div class="sec" data-for="resize">
-<label>Resize by<select id="mode"><option value="pixels">Pixels</option><option value="percent">Percentage</option></select></label>
+<label>Resize by<select id="mode"><option value="pixels">Pixels</option><option value="percent">Percentage</option><option value="kb">File size (KB)</option></select></label>
 <label data-pixel>Width (px)<input id="width" type="number" min="1" max="8000" placeholder="Auto"></label>
 <label data-pixel>Height (px)<input id="height" type="number" min="1" max="8000" placeholder="Auto"></label>
 <label class="chk" data-pixel><input id="lock" type="checkbox" checked> Keep aspect ratio</label>
 <label data-percent hidden>Scale (%)<input id="percent" type="number" min="1" max="400" value="50"></label>
+<label data-kb hidden>Target size (KB)<input id="kb" type="number" min="5" max="20000" value="100"></label>
 </div>
 <div class="sec" data-for="crop">
 <label>Crop ratio<select id="ratio"><option value="">Free crop</option><option>1:1</option><option>4:3</option><option>3:2</option><option>16:9</option><option>3:4</option><option>2:3</option><option>9:16</option></select></label>
@@ -92,6 +93,7 @@ convert:{title:"Image Converter",sub:"Convert images between PNG, JPG and WebP."
 };
 let tab="resize",items=[],cropIndex=-1,selection={x:.1,y:.1,w:.8,h:.8},pointer=null;
 const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+const kbMode=()=>tab==="resize"&&$("mode").value==="kb";
 function size(n){return n>=1048576?(n/1048576).toFixed(2)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 function setTab(t){
  tab=t;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
@@ -100,9 +102,10 @@ function setTab(t){
  syncOptions();items.forEach(i=>{i.output=null;i.error=""});$("options").hidden=!items.length;render();
 }
 function syncOptions(){
- const pixel=$("mode").value==="pixels";
- document.querySelectorAll("[data-pixel]").forEach(e=>e.hidden=tab!=="resize"||!pixel);
- document.querySelectorAll("[data-percent]").forEach(e=>e.hidden=tab!=="resize"||pixel);
+ const mode=$("mode").value,r=tab==="resize";
+ document.querySelectorAll("[data-pixel]").forEach(e=>e.hidden=!r||mode!=="pixels");
+ document.querySelectorAll("[data-percent]").forEach(e=>e.hidden=!r||mode!=="percent");
+ document.querySelectorAll("[data-kb]").forEach(e=>e.hidden=!r||mode!=="kb");
  $("qualityWrap").hidden=!(tab==="compress"||(tab==="convert"&&$("format").value!=="image/png"));
 }
 function addFiles(files){
@@ -125,7 +128,7 @@ function dimensions(it){
  let tw=sw,th=sh;
  if(tab==="resize"){
   if($("mode").value==="percent"){const p=Math.max(1,+$("percent").value||100)/100;tw=Math.round(sw*p);th=Math.round(sh*p)}
-  else{const w=+$("width").value||0,h=+$("height").value||0;
+  else if($("mode").value==="pixels"){const w=+$("width").value||0,h=+$("height").value||0;
    if(w&&h){if($("lock").checked){const k=Math.min(w/sw,h/sh);tw=Math.round(sw*k);th=Math.round(sh*k)}else{tw=w;th=h}}
    else if(w){tw=w;th=Math.round(sh*w/sw)}else if(h){th=h;tw=Math.round(sw*h/sh)}
   }
@@ -141,6 +144,7 @@ function render(){
   const meta=document.createElement("div");meta.className="meta";
   if(it.error)meta.textContent=it.error;
   else if(it.output)meta.textContent=`${size(it.file.size)} → ${size(it.output.blob.size)} · ${it.output.w} × ${it.output.h} · ${ext[it.output.type].toUpperCase()}`;
+  else if(it.w&&kbMode())meta.textContent=`Original: ${it.w} × ${it.h} · ${size(it.file.size)} · Target: about ${+$("kb").value||100} KB`;
   else if(it.w){const d=dimensions(it);meta.textContent=`Original: ${it.w} × ${it.h} · Output: ${d.tw} × ${d.th} · ${size(it.file.size)}`}
   const actions=document.createElement("div");actions.className="item-actions";
   if(tab==="crop"){const c=document.createElement("button");c.className="ghost";c.textContent=it.rect?"Adjust crop":"Select crop";c.onclick=()=>openCrop(index);actions.append(c)}
@@ -149,13 +153,38 @@ function render(){
   card.append(pv,name,meta,actions);root.append(card);
  });
 }
-function outputType(it){if(tab==="convert")return $("format").value;if(tab==="compress")return $("compressFormat").value;return it.file.type==="image/jpeg"||it.file.type==="image/png"||it.file.type==="image/webp"?it.file.type:"image/png"}
+function outputType(it){
+ if(tab==="convert")return $("format").value;if(tab==="compress")return $("compressFormat").value;
+ if(kbMode())return it.file.type==="image/webp"?"image/webp":"image/jpeg";
+ return it.file.type==="image/jpeg"||it.file.type==="image/png"||it.file.type==="image/webp"?it.file.type:"image/png"
+}
+function drawTo(img,d,w,h,type){
+ const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+ if(type==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(img,d.sx,d.sy,d.sw,d.sh,0,0,w,h);return c;
+}
+const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+async function fitKB(img,d,type,target){
+ let scale=1,last=null;
+ for(let step=0;step<10;step++){
+  const w=Math.max(1,Math.round(d.tw*scale)),h=Math.max(1,Math.round(d.th*scale)),c=drawTo(img,d,w,h,type);
+  let lo=.05,hi=.95,best=null;
+  for(let i=0;i<7;i++){const q=(lo+hi)/2,b=await toBlob(c,type,q);if(!b)break;last={blob:b,w,h};if(b.size<=target){best=last;lo=q}else hi=q}
+  if(best)return best;
+  scale*=.8;
+ }
+ return last;
+}
 function processOne(it){
  return new Promise(resolve=>{
-  const img=new Image();img.onload=()=>{
-   const d=dimensions(it),type=outputType(it),canvas=document.createElement("canvas");canvas.width=d.tw;canvas.height=d.th;
-   const ctx=canvas.getContext("2d");if(type==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,d.tw,d.th)}
-   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(img,d.sx,d.sy,d.sw,d.sh,0,0,d.tw,d.th);
+  const img=new Image();img.onload=async()=>{
+   const d=dimensions(it),type=outputType(it);
+   if(kbMode()){
+    const r=await fitKB(img,d,type,(+$("kb").value||100)*1024);
+    if(r){it.output={blob:r.blob,type:r.blob.type,w:r.w,h:r.h};it.error=""}else{it.output=null;it.error="Could not create this image."}
+    resolve();return;
+   }
+   const canvas=drawTo(img,d,d.tw,d.th,type);
    const q=(tab==="compress"||tab==="convert")?+$("quality").value/100:.92;
    canvas.toBlob(blob=>{if(blob){it.output={blob,type:blob.type,w:d.tw,h:d.th};it.error=""}else{it.output=null;it.error="Could not create this image format."}resolve()},type,q);
   };img.onerror=()=>{it.error="Could not read this image.";resolve()};img.src=it.url;
@@ -176,7 +205,7 @@ $("nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(b)setTab(b.
 $("mode").onchange=()=>{syncOptions();render()};$("format").onchange=syncOptions;
 $("quality").oninput=()=>$("qualityValue").textContent=$("quality").value;
 $("close").onclick=()=>$("options").hidden=true;
-["width","height","percent","ratio","focus","lock","compressFormat"].forEach(id=>$(id).addEventListener("input",render));
+["width","height","percent","kb","ratio","focus","lock","compressFormat"].forEach(id=>$(id).addEventListener("input",render));
 $("drop").addEventListener("dragover",e=>{e.preventDefault();$("drop").classList.add("over")});
 $("drop").addEventListener("dragleave",()=>$("drop").classList.remove("over"));
 $("drop").addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");addFiles(e.dataTransfer.files)});
