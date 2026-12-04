@@ -184,7 +184,7 @@ nav button{min-height:40px}
 <details><summary>Why did my PNG become a JPG?</summary><p>PNG file size can’t be reduced by lowering quality, so when you resize by KB, PNG images are saved as JPG.</p></details>
 </section>
 <section class="info" style="padding-top:0"><h2>More free tools</h2><ul><li><a style="color:var(--accent)" href="/resize-image-to-20kb.html">Resize Image to 20KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-50kb.html">Resize Image to 50KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-100kb.html">Resize Image to 100KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-200kb.html">Resize Image to 200KB</a></li><li><a style="color:var(--accent)" href="/signature-resize-20kb.html">Resize Signature Image to 20KB</a></li><li><a style="color:var(--accent)" href="/compress-image.html">Compress Image Online</a></li><li><a style="color:var(--accent)" href="/png-to-jpg.html">PNG to JPG Converter</a></li><li><a style="color:var(--accent)" href="/resize-for-online-forms.html">Resize Photo or Signature for Online Forms</a></li></ul></section>
-<footer>ImgFix · Runs entirely in your browser. Your images are never uploaded. · <a href="/privacy.html" style="color:inherit">Privacy Policy</a></footer>
+<footer>ImgFix · Runs entirely in your browser. Your images are never uploaded. · <a href="/about.html" style="color:inherit">About</a> · <a href="/contact.html" style="color:inherit">Contact</a> · <a href="/privacy.html" style="color:inherit">Privacy Policy</a></footer>
 <div id="dock" hidden><button class="dk" id="dAdd" type="button" aria-label="Add more images">+</button><button class="dk" id="dClear" type="button" aria-label="Remove all images">🗑</button><button class="dk" id="dSet" type="button" aria-label="Show or hide settings">⚙</button><button id="dGo" type="button">Resize Images</button></div>
 <div class="crop-modal" id="cropModal" hidden><div class="crop-panel">
 <p>Drag inside the selection to move it. Drag a corner to resize it.</p><div class="stage" id="stage"><img id="cropImage" alt=""><div class="selection" id="selection"><i class="handle nw" data-h="nw"></i><i class="handle ne" data-h="ne"></i><i class="handle sw" data-h="sw"></i><i class="handle se" data-h="se"></i></div></div>
@@ -408,7 +408,5 @@ $("resetCrop").onclick=()=>{selection=initialSelection();paintSelection()};
 $("cancelCrop").onclick=closeCrop;
 $("mode").value="kb";$("kb").value=200;setTab("resize");$("title").textContent="Resize Image to 200KB";$("subtitle").textContent="Reduce any photo to about 200 KB online, free. Nothing is uploaded.";
 </script>
-<!-- Monetag Interstitial -->
-<script>setTimeout(function(){(function(s){s.dataset.zone='12418053',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))},10000)</script>
 </body>
 </html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact ImgFix | Report a Problem or Ask a Question</title>
+<meta name="description" content="Contact ImgFix: raise a support ticket to report a bug, suggest a feature or ask a question.">
+<link rel="canonical" href="https://imgfix.in/contact.html">
+<style>
+:root{--bg:#eef1f0;--text:#101716;--muted:#5b6865;--line:#d6dddb;--accent:#e5391f}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1211;--text:#eef2f1;--muted:#9aa8a5;--line:#2a3533;--accent:#ff5a3c}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:auto;padding:32px 18px 60px}
+a{color:var(--accent)}
+h1{font-size:clamp(30px,7vw,42px);line-height:1.1;letter-spacing:-.03em;margin:16px 0 6px}
+h2{font-size:22px;margin:34px 0 8px}
+p,li{color:var(--muted)}
+.top{font-weight:800;text-decoration:none;color:var(--text);font-size:20px}
+.top b{color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+label{display:block;font-size:14px;font-weight:600;color:var(--text);margin:16px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif}
+textarea{min-height:140px;resize:vertical}
+button{margin-top:20px;border:0;border-radius:10px;padding:14px 22px;background:var(--accent);color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+#done{display:none;margin-top:18px;padding:14px;border-left:5px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:6px;color:var(--text)}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3735431865669586"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<a class="top" href="/">Img<b>Fix</b></a>
+<h1>Contact us</h1>
+<p>Found a problem or have an idea? Raise a ticket below, or email <a href="mailto:bimandalui@gmail.com">bimandalui@gmail.com</a> directly.</p>
+
+<h2>Raise a ticket</h2>
+<form id="tf">
+<label for="type">What is this about?</label>
+<select id="type"><option>Bug or something not working</option><option>Suggestion</option><option>Question</option><option>Other</option></select>
+<label for="name">Your name (optional)</label>
+<input id="name" autocomplete="name">
+<label for="from">Your email, so we can reply (optional)</label>
+<input id="from" type="email" autocomplete="email">
+<label for="msg">Message</label>
+<textarea id="msg" required placeholder="Tell us what happened. If it is a bug, say which page and what you tried."></textarea>
+<button type="submit">Raise ticket</button>
+</form>
+<div id="done"></div>
+<p style="font-size:14px">The form opens your email app with the ticket filled in, and you press send. If nothing opens, email <a href="mailto:bimandalui@gmail.com">bimandalui@gmail.com</a> and include your ticket ID.</p>
+
+<hr>
+<p><a href="/">← Back to ImgFix</a></p>
+</main>
+<script>
+document.getElementById("tf").addEventListener("submit",function(e){
+ e.preventDefault();
+ var id="T-"+Date.now().toString(36).toUpperCase(),
+ t=document.getElementById("type").value,n=document.getElementById("name").value.trim(),f=document.getElementById("from").value.trim(),m=document.getElementById("msg").value.trim();
+ if(!m)return;
+ var body="Ticket ID: "+id+"\nType: "+t+"\nName: "+(n||"-")+"\nReply email: "+(f||"-")+"\nPage: "+document.referrer+"\n\n"+m;
+ var d=document.getElementById("done");
+ d.textContent="Your ticket ID is "+id+". Your email app should open now. Press send to submit it.";
+ d.style.display="block";
+ location.href="mailto:bimandalui@gmail.com?subject="+encodeURIComponent("[ImgFix] "+t+" ("+id+")")+"&body="+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
