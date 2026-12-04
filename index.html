@@ -131,7 +131,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <details><summary>Which formats are supported?</summary><p>You can open common image types such as JPG, PNG and WebP, and save results as JPG, PNG or WebP.</p></details>
 <details><summary>Why did my PNG become a JPG?</summary><p>PNG file size can’t be reduced by lowering quality, so when you resize by KB, PNG images are saved as JPG.</p></details>
 </section>
-<footer>ImgFix · Runs entirely in your browser. Your images are never uploaded.</footer>
+<footer>ImgFix · Runs entirely in your browser. Your images are never uploaded. · <a href="/privacy.html" style="color:inherit">Privacy Policy</a></footer>
 <div class="crop-modal" id="cropModal" hidden><div class="crop-panel">
 <p>Drag inside the selection to move it. Drag a corner to resize it.</p><div class="stage" id="stage"><img id="cropImage" alt=""><div class="selection" id="selection"><i class="handle nw" data-h="nw"></i><i class="handle ne" data-h="ne"></i><i class="handle sw" data-h="sw"></i><i class="handle se" data-h="se"></i></div></div>
 <div class="actions"><button id="applyCrop">Apply crop</button><button class="ghost" id="resetCrop">Reset</button><button class="ghost" id="cancelCrop">Cancel</button></div>
@@ -311,5 +311,7 @@ $("resetCrop").onclick=()=>{selection=initialSelection();paintSelection()};
 $("cancelCrop").onclick=closeCrop;
 setTab("resize");
 </script>
+<!-- Monetag Interstitial -->
+<script>(function(s){s.dataset.zone='12418053',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>
