@@ -3,47 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ImageTools – Resize, Crop, Compress & Convert</title>
+<title>Resize Image to 20KB, 50KB, 100KB Online Free – Crop, Compress, Convert | ImgFix</title>
+<meta name="description" content="Free online image resizer. Resize photos to a target size in KB, change width and height, crop, compress and convert JPG, PNG and WebP. Works in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://imgfix.in/">
+<meta property="og:title" content="ImgFix – Resize Image to KB, Crop, Compress, Convert">
+<meta property="og:description" content="Free image resizer that runs in your browser. Resize to 50KB or 100KB, crop, compress and convert.">
+<meta property="og:url" content="https://imgfix.in/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--text:#171923;--muted:#667085;--line:#e1e5ed;--accent:#2563eb;--accentText:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-.bar{max-width:960px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:20px;overflow-x:auto}
-.logo{font-size:19px;font-weight:800;white-space:nowrap}.logo b{color:var(--accent)}
-nav{display:flex;gap:5px}button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:var(--accentText);font:600 15px system-ui;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}nav button{background:transparent;color:var(--muted)}nav button.active{background:#eaf0ff;color:var(--accent)}
-main{max-width:780px;margin:auto;padding:30px 16px 45px}h1{text-align:center;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 8px}
-.sub{text-align:center;color:var(--muted);margin:0 0 24px}
-.drop{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:30px 15px;text-align:center}
-.drop.over{border-color:var(--accent);background:#edf3ff}.drop p{color:var(--muted);font-size:14px;margin:10px 0 0}
-.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+:root{--bg:#eef1f0;--card:#fff;--ink:#101716;--text:#101716;--muted:#5b6865;--line:#d6dddb;--accent:#e5391f;--accentText:#fff;--soft:#f6f8f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:860px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:18px;overflow-x:auto}
+.logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.logo b{color:var(--accent)}
+.mark{width:22px;height:22px;position:relative;flex:none}
+.mark::before,.mark::after{content:"";position:absolute;width:13px;height:13px;border:3px solid var(--ink)}
+.mark::before{left:0;top:0;border-right:0;border-bottom:0}
+.mark::after{right:0;bottom:0;border-left:0;border-top:0;border-color:var(--accent)}
+nav{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+button{border:0;border-radius:10px;padding:11px 18px;background:var(--accent);color:var(--accentText);font:700 15px system-ui;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav button{background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px}
+nav button.active{background:var(--ink);color:var(--bg)}
+main{max-width:860px;margin:auto;padding:44px 16px 50px}
+h1{text-align:left;font-size:clamp(36px,9vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 12px}
+.sub{text-align:left;color:var(--muted);font-size:18px;margin:0 0 30px;max-width:46ch}
+.drop{position:relative;background:var(--card);border-radius:6px;padding:62px 20px;text-align:center;
+ --m:var(--ink);
+ background-image:
+ linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m)),
+ linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m));
+ background-size:28px 3px,3px 28px,28px 3px,3px 28px,28px 3px,3px 28px,28px 3px,3px 28px;
+ background-position:12px 12px,12px 12px,calc(100% - 12px) 12px,calc(100% - 12px) 12px,12px calc(100% - 12px),12px calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),calc(100% - 12px) calc(100% - 12px);
+ background-repeat:no-repeat;transition:.15s}
+.drop.over{--m:var(--accent);background-color:var(--soft)}
+.drop p{color:var(--muted);font-size:14px;margin:12px 0 0}
+#choose{font-size:18px;padding:15px 30px}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:18px 0}
 .opts[hidden],[hidden]{display:none!important}.sec{display:contents}
-label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:135px;color:var(--muted);font-size:13px}
+label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:135px;color:var(--muted);font-size:13px;font-weight:600}
 label.chk{flex-direction:row;align-items:center;flex:none;padding-bottom:9px}
-select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:16px system-ui}
+select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--text);font:16px system-ui}
 input[type=range]{width:100%;accent-color:var(--accent)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;width:100%}.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.item{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0}
-.preview{background:#f0f1f4;border-radius:9px;padding:10px;text-align:center}.preview img{max-width:100%;max-height:280px;object-fit:contain}
-.filename{font-weight:650;overflow-wrap:anywhere;margin:9px 0 4px}.meta{font-size:13px;color:var(--muted)}
-.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.item-actions button{padding:8px 13px;font-size:14px}
-.note{text-align:center;color:var(--muted);font-size:13px}.features{max-width:960px;margin:auto;padding:10px 16px 40px}
-.features h2{text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
-.feature{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px}.feature p{margin:4px 0 0;color:var(--muted);font-size:14px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;width:100%}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.preview{background:var(--soft);border-radius:6px;padding:10px;text-align:center}
+.preview img{max-width:100%;max-height:280px;object-fit:contain}
+.filename{font-weight:700;overflow-wrap:anywhere;margin:10px 0 4px}
+.meta{font-size:13px;color:var(--muted)}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item-actions button{padding:8px 14px;font-size:14px}
+.note{color:var(--muted);font-size:13px;margin-top:16px}
+.info{max-width:860px;margin:auto;padding:10px 16px 50px}
+.info h2{font-size:clamp(24px,5vw,32px);letter-spacing:-.025em;margin:46px 0 18px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 30px}
+.fgrid div{border-top:3px solid var(--ink);padding-top:12px}
+.fgrid b{font-size:17px}.fgrid p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.steps{margin:0;padding-left:22px;max-width:60ch}.steps li{margin-bottom:10px;color:var(--muted)}.steps b{color:var(--text)}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--muted);max-width:62ch}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 16px;text-align:center}
 .crop-modal{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
-.crop-panel{background:var(--card);border-radius:15px;padding:14px;max-width:96vw;max-height:95vh;overflow:auto}
+.crop-panel{background:var(--card);border-radius:12px;padding:14px;max-width:96vw;max-height:95vh;overflow:auto}
 .crop-panel p{font-size:13px;color:var(--muted);margin:0 0 10px}
 .stage{position:relative;display:inline-block;max-width:90vw;line-height:0;touch-action:none}
 .stage img{display:block;max-width:90vw;max-height:65vh;user-select:none;pointer-events:none}
 .selection{position:absolute;border:2px solid white;box-shadow:0 0 0 9999px #0008;left:10%;top:10%;width:80%;height:80%;touch-action:none}
 .handle{position:absolute;width:18px;height:18px;background:var(--accent);border:2px solid white;border-radius:50%}
 .handle.nw{left:-9px;top:-9px}.handle.ne{right:-9px;top:-9px}.handle.sw{left:-9px;bottom:-9px}.handle.se{right:-9px;bottom:-9px}
-@media(prefers-color-scheme:dark){:root{--bg:#101319;--card:#1b2029;--text:#edf0f6;--muted:#a1aaba;--line:#303846;--accent:#6b94ff;--accentText:#101727}nav button.active{background:#263653;color:#9bb7ff}.drop.over{background:#1c2b46}.preview{background:#252b35}}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1211;--card:#161d1c;--ink:#eef2f1;--text:#eef2f1;--muted:#9aa8a5;--line:#2a3533;--accent:#ff5a3c;--accentText:#1a0905;--soft:#1d2625}nav button.active{color:#0d1211}}
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="logo">Image<b>Tools</b></div><nav id="nav">
+<header><div class="bar"><div class="logo"><span class="mark"></span>Img<b>Fix</b></div><nav id="nav">
 <button data-tab="resize" class="active">Resize</button><button data-tab="crop">Crop</button><button data-tab="compress">Compress</button><button data-tab="convert">Convert</button>
 </nav></div></header>
 <main>
@@ -73,12 +114,23 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 </div>
 <div id="results"></div><p class="note" id="status">Your images stay on your device; nothing is uploaded.</p>
 </main>
-<section class="features"><h2>Why use ImageTools?</h2><div class="grid">
-<div class="feature"><b>Private</b><p>Images are processed locally in your browser.</p></div>
-<div class="feature"><b>Fast</b><p>Process multiple images on your own device.</p></div>
-<div class="feature"><b>Simple</b><p>Choose a tool, set options and save the result.</p></div>
-<div class="feature"><b>Free</b><p>No account, watermark or installation required.</p></div>
-</div></section><footer>ImageTools · Runs locally in your browser</footer>
+<section class="info">
+<h2>Why people use ImgFix</h2>
+<div class="fgrid">
+<div><b>Your photos stay with you</b><p>Everything runs in your browser. Nothing is uploaded to a server.</p></div>
+<div><b>Resize to an exact file size</b><p>Need a photo under 50 KB or 100 KB for a form? Enter the size and get close to it.</p></div>
+<div><b>Four tools, one place</b><p>Resize, crop, compress and convert between JPG, PNG and WebP.</p></div>
+<div><b>Free, no sign-up</b><p>No account, no watermark, nothing to install. Works on phones too.</p></div>
+</div>
+<h2>How it works</h2>
+<ol class="steps"><li><b>Pick a tool</b> from the bar at the top: Resize, Crop, Compress or Convert.</li><li><b>Select your images</b> and choose your settings.</li><li><b>Press the button</b>, then download each result.</li></ol>
+<h2>Questions</h2>
+<details><summary>How do I resize an image to 50 KB?</summary><p>Open the Resize tool, set “Resize by” to File size (KB), type 50 and press Resize Images. The tool lowers quality first and shrinks the dimensions only if it has to.</p></details>
+<details><summary>Are my images uploaded anywhere?</summary><p>No. All processing happens on your own device inside the browser.</p></details>
+<details><summary>Which formats are supported?</summary><p>You can open common image types such as JPG, PNG and WebP, and save results as JPG, PNG or WebP.</p></details>
+<details><summary>Why did my PNG become a JPG?</summary><p>PNG file size can’t be reduced by lowering quality, so when you resize by KB, PNG images are saved as JPG.</p></details>
+</section>
+<footer>ImgFix · Runs entirely in your browser. Your images are never uploaded.</footer>
 <div class="crop-modal" id="cropModal" hidden><div class="crop-panel">
 <p>Drag inside the selection to move it. Drag a corner to resize it.</p><div class="stage" id="stage"><img id="cropImage" alt=""><div class="selection" id="selection"><i class="handle nw" data-h="nw"></i><i class="handle ne" data-h="ne"></i><i class="handle sw" data-h="sw"></i><i class="handle se" data-h="se"></i></div></div>
 <div class="actions"><button id="applyCrop">Apply crop</button><button class="ghost" id="resetCrop">Reset</button><button class="ghost" id="cancelCrop">Cancel</button></div>
