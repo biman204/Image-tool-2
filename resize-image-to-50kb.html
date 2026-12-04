@@ -82,24 +82,73 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 .handle{position:absolute;width:18px;height:18px;background:var(--accent);border:2px solid white;border-radius:50%}
 .handle.nw{left:-9px;top:-9px}.handle.ne{right:-9px;top:-9px}.handle.sw{left:-9px;bottom:-9px}.handle.se{right:-9px;bottom:-9px}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1211;--card:#161d1c;--ink:#eef2f1;--text:#eef2f1;--muted:#9aa8a5;--line:#2a3533;--accent:#ff5a3c;--accentText:#1a0905;--soft:#1d2625}nav button.active{color:#0d1211}}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:-14px 0 22px}
+.badges span{font-size:13px;font-weight:600;padding:5px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--card)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.chips button{background:var(--soft);color:var(--text);border:1px solid var(--line);padding:8px 14px;font-size:14px}
+.chips button:hover{border-color:var(--accent)}
+#summary{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:16px;margin:18px 0}
+#summary b{font-size:19px;display:block}
+#summary p{margin:6px 0 12px;color:var(--muted);font-size:14px}
+body{background-image:radial-gradient(620px 320px at 8% 0,color-mix(in srgb,var(--accent) 13%,transparent),transparent),radial-gradient(520px 300px at 98% 6%,color-mix(in srgb,var(--ink) 8%,transparent),transparent);background-repeat:no-repeat}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{animation:up .6s both}.sub{animation:up .6s .08s both}.badges{animation:up .6s .16s both}.drop{animation:up .6s .24s both}
+.item{animation:up .35s both}#summary{animation:up .4s both}
+button{transition:transform .15s,filter .15s,background .2s,box-shadow .2s}
+button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.07)}
+button:not(:disabled):active{transform:none}
+#choose{box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 35%,transparent)}
+.drop{transition:transform .2s,background-color .2s}
+.drop:hover{--m:var(--accent)}
+.drop.over{transform:scale(1.015)}
+button.busy::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:99;transition:width .25s}
+header{transition:box-shadow .2s}header.sc{box-shadow:0 6px 20px rgba(0,0,0,.09)}
+.tgl{margin-left:auto;background:transparent;color:var(--text);border:1px solid var(--line);padding:7px 11px;font-size:16px;line-height:1}
+.preview img{transition:transform .35s}.preview:hover img{transform:scale(1.03)}
+.fgrid div{transition:border-color .2s,transform .2s}.fgrid div:hover{border-color:var(--accent);transform:translateY(-3px)}
+summary{transition:color .2s}summary:hover{color:var(--accent)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}
+:root[data-theme="dark"]{--bg:#0d1211;--card:#161d1c;--ink:#eef2f1;--text:#eef2f1;--muted:#9aa8a5;--line:#2a3533;--accent:#ff5a3c;--accentText:#1a0905;--soft:#1d2625}
+:root[data-theme="light"]{--bg:#eef1f0;--card:#fff;--ink:#101716;--text:#101716;--muted:#5b6865;--line:#d6dddb;--accent:#e5391f;--accentText:#fff;--soft:#f6f8f7}
+:root[data-theme="dark"] nav button.active{color:#0d1211}:root[data-theme="light"] nav button.active{color:#eef1f0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;gap:8px;padding:10px max(12px,calc(50% - 400px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+#dock button{min-height:48px}
+#dock .dk{background:var(--soft);color:var(--text);border:1px solid var(--line);padding:0 16px;font-size:19px}
+#dGo{flex:1;font-size:16px}
+body.hasdock{padding-bottom:92px}
+select,input[type=number]{min-height:46px}
+.item-actions button,.chips button{min-height:42px}
+.item-actions .dl{flex:1 1 100%;font-size:16px;min-height:48px}
+nav button{min-height:40px}
+@media(max-width:480px){nav button{padding:8px 11px;font-size:14px}.logo{font-size:19px}.bar{gap:12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I reduce a photo to 50KB?", "acceptedAnswer": {"@type": "Answer", "text": "Select your photo above, keep the target at 50 KB and press Resize Images. Download the new file when it finishes."}}, {"@type": "Question", "name": "Will the picture look worse?", "acceptedAnswer": {"@type": "Answer", "text": "Some quality is lost whenever a file gets much smaller. A large photo squeezed into a small size looks softer, so starting from a smaller original gives better results."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens inside your browser and your image never leaves your device."}}]}</script>
+<script>try{var _t=localStorage.getItem("imgfix-theme");if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3735431865669586"
+     crossorigin="anonymous"></script>
 </head>
 <body>
+<div id="bar"></div>
 <header><div class="bar"><div class="logo"><span class="mark"></span>Img<b>Fix</b></div><nav id="nav">
 <button data-tab="resize" class="active">Resize</button><button data-tab="crop">Crop</button><button data-tab="compress">Compress</button><button data-tab="convert">Convert</button>
-</nav></div></header>
+</nav><button class="tgl" id="theme" type="button" aria-label="Switch light or dark mode">◐</button></div></header>
 <main>
 <h1 id="title">Resize Image to 50KB</h1><p class="sub" id="subtitle">Reduce any photo to about 50 KB online, free. Nothing is uploaded.</p>
+<div class="badges"><span>No upload</span><span>No sign-up</span><span>Free</span><span>Works on phone</span></div>
 <div class="drop" id="drop"><button id="choose">Select Images</button><p>or drag and drop images here</p><input id="files" type="file" accept="image/*" multiple hidden></div>
 <div class="opts" id="options" hidden>
 <div class="sec" data-for="resize">
-<label>Resize by<select id="mode"><option value="pixels">Pixels</option><option value="percent">Percentage</option><option value="kb">File size (KB)</option></select></label>
+<label>Resize by<select id="mode"><option value="pixels">Pixels</option><option value="percent">Percentage</option><option value="kb">File size (KB)</option><option value="form">Exact pixels + file size (for forms)</option></select></label>
 <label data-pixel>Width (px)<input id="width" type="number" min="1" max="8000" placeholder="Auto"></label>
 <label data-pixel>Height (px)<input id="height" type="number" min="1" max="8000" placeholder="Auto"></label>
 <label class="chk" data-pixel><input id="lock" type="checkbox" checked> Keep aspect ratio</label>
 <label data-percent hidden>Scale (%)<input id="percent" type="number" min="1" max="400" value="50"></label>
 <label data-kb hidden>Target size (KB)<input id="kb" type="number" min="5" max="20000" value="100"></label>
+<div class="chips" id="chips" data-kb hidden><button type="button" data-v="20">20 KB</button><button type="button" data-v="50">50 KB</button><button type="button" data-v="100">100 KB</button><button type="button" data-v="200">200 KB</button><button type="button" data-v="500">500 KB</button></div>
+<label data-form hidden>If the shape differs<select id="fit"><option value="crop">Crop to fit (no stretching)</option><option value="stretch">Stretch to fit</option></select></label>
 </div>
 <div class="sec" data-for="crop">
 <label>Crop ratio<select id="ratio"><option value="">Free crop</option><option>1:1</option><option>4:3</option><option>3:2</option><option>16:9</option><option>3:4</option><option>2:3</option><option>9:16</option></select></label>
@@ -114,6 +163,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <label id="qualityWrap">Quality: <span id="qualityValue">80</span>%<input id="quality" type="range" min="10" max="100" value="80"></label>
 <div class="actions"><button id="process" style="flex:1">Resize Images</button><button class="ghost" id="close">Done</button></div>
 </div>
+<div id="summary" hidden></div>
 <div id="results"></div><p class="note" id="status">Your images stay on your device; nothing is uploaded.</p>
 </main>
 <section class="info"><h2>About this tool</h2><p>This tool lowers the image quality step by step, and shrinks the dimensions only if it has to, until the file is at or just under 50 KB. It suits profile and ID-style photos.</p><p>Select your image, check that the target size says 50, and press Resize Images. Then download the result. The size is a target, so the final file may be slightly smaller than 50 KB.</p><h2>Common questions</h2><details><summary>How do I reduce a photo to 50KB?</summary><p>Select your photo above, keep the target at 50 KB and press Resize Images. Download the new file when it finishes.</p></details><details><summary>Will the picture look worse?</summary><p>Some quality is lost whenever a file gets much smaller. A large photo squeezed into a small size looks softer, so starting from a smaller original gives better results.</p></details><details><summary>Is my photo uploaded?</summary><p>No. Everything happens inside your browser and your image never leaves your device.</p></details></section>
@@ -133,8 +183,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <details><summary>Which formats are supported?</summary><p>You can open common image types such as JPG, PNG and WebP, and save results as JPG, PNG or WebP.</p></details>
 <details><summary>Why did my PNG become a JPG?</summary><p>PNG file size can’t be reduced by lowering quality, so when you resize by KB, PNG images are saved as JPG.</p></details>
 </section>
-<section class="info" style="padding-top:0"><h2>More free tools</h2><ul><li><a style="color:var(--accent)" href="/resize-image-to-20kb.html">Resize Image to 20KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-50kb.html">Resize Image to 50KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-100kb.html">Resize Image to 100KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-200kb.html">Resize Image to 200KB</a></li><li><a style="color:var(--accent)" href="/signature-resize-20kb.html">Resize Signature Image to 20KB</a></li><li><a style="color:var(--accent)" href="/compress-image.html">Compress Image Online</a></li><li><a style="color:var(--accent)" href="/png-to-jpg.html">PNG to JPG Converter</a></li></ul></section>
+<section class="info" style="padding-top:0"><h2>More free tools</h2><ul><li><a style="color:var(--accent)" href="/resize-image-to-20kb.html">Resize Image to 20KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-50kb.html">Resize Image to 50KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-100kb.html">Resize Image to 100KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-200kb.html">Resize Image to 200KB</a></li><li><a style="color:var(--accent)" href="/signature-resize-20kb.html">Resize Signature Image to 20KB</a></li><li><a style="color:var(--accent)" href="/compress-image.html">Compress Image Online</a></li><li><a style="color:var(--accent)" href="/png-to-jpg.html">PNG to JPG Converter</a></li><li><a style="color:var(--accent)" href="/resize-for-online-forms.html">Resize Photo or Signature for Online Forms</a></li></ul></section>
 <footer>ImgFix · Runs entirely in your browser. Your images are never uploaded. · <a href="/privacy.html" style="color:inherit">Privacy Policy</a></footer>
+<div id="dock" hidden><button class="dk" id="dAdd" type="button" aria-label="Add more images">+</button><button class="dk" id="dClear" type="button" aria-label="Remove all images">🗑</button><button class="dk" id="dSet" type="button" aria-label="Show or hide settings">⚙</button><button id="dGo" type="button">Resize Images</button></div>
 <div class="crop-modal" id="cropModal" hidden><div class="crop-panel">
 <p>Drag inside the selection to move it. Drag a corner to resize it.</p><div class="stage" id="stage"><img id="cropImage" alt=""><div class="selection" id="selection"><i class="handle nw" data-h="nw"></i><i class="handle ne" data-h="ne"></i><i class="handle sw" data-h="sw"></i><i class="handle se" data-h="se"></i></div></div>
 <div class="actions"><button id="applyCrop">Apply crop</button><button class="ghost" id="resetCrop">Reset</button><button class="ghost" id="cancelCrop">Cancel</button></div>
@@ -150,6 +201,7 @@ convert:{title:"Image Converter",sub:"Convert images between PNG, JPG and WebP."
 let tab="resize",items=[],cropIndex=-1,selection={x:.1,y:.1,w:.8,h:.8},pointer=null;
 const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
 const kbMode=()=>tab==="resize"&&$("mode").value==="kb";
+const formMode=()=>tab==="resize"&&$("mode").value==="form";
 function size(n){return n>=1048576?(n/1048576).toFixed(2)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 function setTab(t){
  tab=t;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
@@ -159,9 +211,9 @@ function setTab(t){
 }
 function syncOptions(){
  const mode=$("mode").value,r=tab==="resize";
- document.querySelectorAll("[data-pixel]").forEach(e=>e.hidden=!r||mode!=="pixels");
+ document.querySelectorAll("[data-pixel]").forEach(e=>e.hidden=!r||(mode!=="pixels"&&mode!=="form"));$("lock").closest("label").hidden=!r||mode!=="pixels";document.querySelectorAll("[data-form]").forEach(e=>e.hidden=!r||mode!=="form");
  document.querySelectorAll("[data-percent]").forEach(e=>e.hidden=!r||mode!=="percent");
- document.querySelectorAll("[data-kb]").forEach(e=>e.hidden=!r||mode!=="kb");
+ document.querySelectorAll("[data-kb]").forEach(e=>e.hidden=!r||(mode!=="kb"&&mode!=="form"));
  $("qualityWrap").hidden=!(tab==="compress"||(tab==="convert"&&$("format").value!=="image/png"));
 }
 function addFiles(files){
@@ -169,7 +221,7 @@ function addFiles(files){
  const url=URL.createObjectURL(file),item={file,url,output:null,error:"",rect:null,w:0,h:0};
  items.push(item);const im=new Image();im.onload=()=>{item.w=im.naturalWidth;item.h=im.naturalHeight;render()};im.src=url;
  }
- if(items.length)$("options").hidden=false;render();
+ if(items.length)$("options").hidden=false;$("summary").hidden=true;render();
 }
 function dimensions(it){
  let sx=0,sy=0,sw=it.w,sh=it.h;
@@ -184,6 +236,10 @@ function dimensions(it){
  let tw=sw,th=sh;
  if(tab==="resize"){
   if($("mode").value==="percent"){const p=Math.max(1,+$("percent").value||100)/100;tw=Math.round(sw*p);th=Math.round(sh*p)}
+  else if($("mode").value==="form"){const w=+$("width").value||0,h=+$("height").value||0;
+   if(w&&h){tw=w;th=h;if($("fit").value==="crop"){const ar=w/h;if(sw/sh>ar){const nw=Math.round(sh*ar);sx+=Math.round((sw-nw)/2);sw=nw}else{const nh=Math.round(sw/ar);sy+=Math.round((sh-nh)/2);sh=nh}}}
+   else if(w){tw=w;th=Math.round(sh*w/sw)}else if(h){th=h;tw=Math.round(sw*h/sh)}
+  }
   else if($("mode").value==="pixels"){const w=+$("width").value||0,h=+$("height").value||0;
    if(w&&h){if($("lock").checked){const k=Math.min(w/sw,h/sh);tw=Math.round(sw*k);th=Math.round(sh*k)}else{tw=w;th=h}}
    else if(w){tw=w;th=Math.round(sh*w/sw)}else if(h){th=h;tw=Math.round(sw*h/sh)}
@@ -195,23 +251,24 @@ function render(){
  const root=$("results");root.replaceChildren();
  items.forEach((it,index)=>{
   const card=document.createElement("div");card.className="item";
-  const pv=document.createElement("div");pv.className="preview";const im=document.createElement("img");im.src=it.url;im.alt="Preview";pv.append(im);
+  const pv=document.createElement("div");pv.className="preview";const im=document.createElement("img");im.decoding="async";im.src=it.url;im.alt="Preview";pv.append(im);
   const name=document.createElement("div");name.className="filename";name.textContent=it.file.name;
   const meta=document.createElement("div");meta.className="meta";
   if(it.error)meta.textContent=it.error;
-  else if(it.output)meta.textContent=`${size(it.file.size)} → ${size(it.output.blob.size)} · ${it.output.w} × ${it.output.h} · ${ext[it.output.type].toUpperCase()}`;
+  else if(it.output)meta.textContent=`${size(it.file.size)} → ${size(it.output.blob.size)}${it.output.blob.size<it.file.size?" ("+Math.round((1-it.output.blob.size/it.file.size)*100)+"% smaller)":""} · ${it.output.w} × ${it.output.h} · ${ext[it.output.type].toUpperCase()}${formMode()?(it.output.blob.size<=(+$("kb").value||100)*1024?" · ✓ within limit":" · ✗ still over the limit, try a smaller photo"):""}`;
+  else if(it.w&&formMode())meta.textContent=`Original: ${it.w} × ${it.h} · Target: ${+$("width").value||"auto"} × ${+$("height").value||"auto"} px, under ${+$("kb").value||100} KB`;
   else if(it.w&&kbMode())meta.textContent=`Original: ${it.w} × ${it.h} · ${size(it.file.size)} · Target: about ${+$("kb").value||100} KB`;
   else if(it.w){const d=dimensions(it);meta.textContent=`Original: ${it.w} × ${it.h} · Output: ${d.tw} × ${d.th} · ${size(it.file.size)}`}
   const actions=document.createElement("div");actions.className="item-actions";
   if(tab==="crop"){const c=document.createElement("button");c.className="ghost";c.textContent=it.rect?"Adjust crop":"Select crop";c.onclick=()=>openCrop(index);actions.append(c)}
-  if(it.output){const s=document.createElement("button");s.textContent="Download";s.onclick=()=>download(it);actions.append(s)}
+  if(it.output){const s=document.createElement("button");s.className="dl";s.textContent="Download";s.onclick=()=>download(it);actions.append(s)}
   const rm=document.createElement("button");rm.className="ghost";rm.textContent="Remove";rm.onclick=()=>{URL.revokeObjectURL(it.url);items.splice(index,1);$("options").hidden=!items.length;render()};actions.append(rm);
   card.append(pv,name,meta,actions);root.append(card);
  });
 }
 function outputType(it){
  if(tab==="convert")return $("format").value;if(tab==="compress")return $("compressFormat").value;
- if(kbMode())return it.file.type==="image/webp"?"image/webp":"image/jpeg";
+ if(kbMode()||formMode())return it.file.type==="image/webp"?"image/webp":"image/jpeg";
  return it.file.type==="image/jpeg"||it.file.type==="image/png"||it.file.type==="image/webp"?it.file.type:"image/png"
 }
 function drawTo(img,d,w,h,type){
@@ -220,9 +277,9 @@ function drawTo(img,d,w,h,type){
  x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(img,d.sx,d.sy,d.sw,d.sh,0,0,w,h);return c;
 }
 const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
-async function fitKB(img,d,type,target){
- let scale=1,last=null;
- for(let step=0;step<10;step++){
+async function fitKB(img,d,type,target,fixed){
+ let scale=fixed?1:Math.min(1,2400/Math.max(d.tw,d.th)),last=null;
+ for(let step=0;step<(fixed?1:10);step++){
   const w=Math.max(1,Math.round(d.tw*scale)),h=Math.max(1,Math.round(d.th*scale)),c=drawTo(img,d,w,h,type);
   let lo=.05,hi=.95,best=null;
   for(let i=0;i<7;i++){const q=(lo+hi)/2,b=await toBlob(c,type,q);if(!b)break;last={blob:b,w,h};if(b.size<=target){best=last;lo=q}else hi=q}
@@ -235,8 +292,8 @@ function processOne(it){
  return new Promise(resolve=>{
   const img=new Image();img.onload=async()=>{
    const d=dimensions(it),type=outputType(it);
-   if(kbMode()){
-    const r=await fitKB(img,d,type,(+$("kb").value||100)*1024);
+   if(kbMode()||formMode()){
+    const r=await fitKB(img,d,type,(+$("kb").value||100)*1024,formMode());
     if(r){it.output={blob:r.blob,type:r.blob.type,w:r.w,h:r.h};it.error=""}else{it.output=null;it.error="Could not create this image."}
     resolve();return;
    }
@@ -251,10 +308,47 @@ function download(it){
  const url=URL.createObjectURL(it.output.blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 $("process").onclick=async()=>{
- if(!items.length)return;const b=$("process");b.disabled=true;b.textContent="Processing…";
- for(const it of items)await processOne(it);
- b.disabled=false;b.textContent=configs[tab].button;$("options").hidden=true;render();
- const ready=items.filter(i=>i.output).length;$("status").textContent=`Finished: ${ready} of ${items.length} image(s) processed. Tap Download on each result.`;
+ if(!items.length)return;const b=$("process");b.disabled=true;b.textContent="Processing…";b.classList.add("busy");
+ let n=0;for(const it of items){b.textContent=`Processing ${n+1} of ${items.length}…`;await new Promise(r=>setTimeout(r,0));await processOne(it);$("bar").style.width=Math.round(++n/items.length*100)+"%"}setTimeout(()=>{$("bar").style.width="0"},500);
+ b.disabled=false;b.classList.remove("busy");b.textContent=configs[tab].button;$("options").hidden=true;render();
+ const ready=items.filter(i=>i.output).length;showSummary();
+};
+function saveSet(){try{localStorage.setItem("imgfix",JSON.stringify({tab,mode:$("mode").value,kb:$("kb").value,q:$("quality").value,fmt:$("format").value,w:$("width").value,h:$("height").value}))}catch(e){}}
+function showSummary(){
+ const done=items.filter(i=>i.output),box=$("summary");
+ if(!done.length){box.hidden=true;$("status").textContent="Something went wrong. Please try another image.";return}
+ const a=done.reduce((n,i)=>n+i.file.size,0),b=done.reduce((n,i)=>n+i.output.blob.size,0),pct=Math.round((1-b/a)*100);
+ box.replaceChildren();
+ const t=document.createElement("b");t.textContent=pct>0?`Done! ${size(a)} → ${size(b)} (${pct}% smaller)`:`Done! ${done.length} image(s) ready`;
+ const p=document.createElement("p");p.textContent="Download your result below. To come back faster, bookmark this page, or choose “Add to Home screen” in your browser menu.";
+ box.append(t,p);
+ if(done.length>1){const d=document.createElement("button");d.textContent="Download all";d.onclick=async()=>{for(const it of done){download(it);await new Promise(r=>setTimeout(r,400))}};box.append(d)}
+ box.hidden=false;$("status").textContent="";saveSet();
+ if(pct>0&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let st=null;const step=ts=>{st??=ts;const k=Math.min(1,(ts-st)/700);t.textContent=`Done! ${size(a)} → ${size(b)} (${Math.round(pct*k)}% smaller)`;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+}
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{$("kb").value=b.dataset.v;render()});
+document.addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])];if(f.length)addFiles(f)});
+$("theme").onclick=()=>{const c=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("imgfix-theme",n)}catch(e){}};
+addEventListener("scroll",()=>document.querySelector("header").classList.toggle("sc",scrollY>6),{passive:true});
+(()=>{const els=document.querySelectorAll(".info h2,.fgrid>div,.steps,details,.info ul");
+ if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ els.forEach(e=>{e.classList.add("rv");io.observe(e)});})();
+function updateDock(){
+ const has=items.length>0;$("dock").hidden=!has;document.body.classList.toggle("hasdock",has);
+ if(!has)return;
+ const done=items.filter(i=>i.output),run=!$("options").hidden||!done.length;
+ $("dGo").textContent=run?configs[tab].button:(done.length>1?"Download all":"Download");
+}
+{const _render=render;render=function(){_render();updateDock()}}
+new MutationObserver(updateDock).observe($("options"),{attributes:true,attributeFilter:["hidden"]});
+$("dAdd").onclick=()=>$("files").click();
+$("dClear").onclick=()=>{items.forEach(i=>URL.revokeObjectURL(i.url));items=[];$("options").hidden=true;$("summary").hidden=true;render()};
+$("dSet").onclick=()=>{$("options").hidden=!$("options").hidden;if(!$("options").hidden)$("options").scrollIntoView({behavior:"smooth",block:"center"})};
+$("dGo").onclick=async()=>{
+ const done=items.filter(i=>i.output);
+ if(!$("options").hidden||!done.length){$("process").click();return}
+ for(const it of done){download(it);await new Promise(r=>setTimeout(r,400))}
 };
 $("choose").onclick=()=>$("files").click();$("files").onchange=e=>{addFiles(e.target.files);e.target.value=""};
 $("nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(b)setTab(b.dataset.tab)};
@@ -315,6 +409,6 @@ $("cancelCrop").onclick=closeCrop;
 $("mode").value="kb";$("kb").value=50;setTab("resize");$("title").textContent="Resize Image to 50KB";$("subtitle").textContent="Reduce any photo to about 50 KB online, free. Nothing is uploaded.";
 </script>
 <!-- Monetag Interstitial -->
-<script>(function(s){s.dataset.zone='12418053',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>setTimeout(function(){(function(s){s.dataset.zone='12418053',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))},10000)</script>
 </body>
 </html>
