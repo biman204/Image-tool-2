@@ -414,5 +414,70 @@ $("resetCrop").onclick=()=>{selection=initialSelection();paintSelection()};
 $("cancelCrop").onclick=closeCrop;
 try{const sv=JSON.parse(localStorage.getItem("imgfix")||"{}");if(sv.mode)$("mode").value=sv.mode;if(sv.kb)$("kb").value=sv.kb;if(sv.q){$("quality").value=sv.q;$("qualityValue").textContent=sv.q}if(sv.fmt)$("format").value=sv.fmt;if(sv.w)$("width").value=sv.w;if(sv.h)$("height").value=sv.h;setTab(configs[sv.tab]?sv.tab:"resize")}catch(e){setTab("resize")}
 </script>
+<!-- Imgfix Contact Widget: এই পুরো কোড </body> এর ঠিক আগে পেস্ট করুন -->
+<style>
+  #cw-btn{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border:0;border-radius:50%;background:#E5391F;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:9999}
+  #cw-panel{position:fixed;right:18px;bottom:88px;width:min(340px,calc(100vw - 36px));background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);overflow:hidden;display:none;z-index:9999;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
+  #cw-panel.open{display:block}
+  #cw-head{background:#111817;color:#fff;padding:18px 20px}
+  #cw-head h3{margin:0 0 4px;font-size:20px}
+  #cw-head p{margin:0;font-size:14px;color:#cfd3d2}
+  #cw-body{padding:18px 20px}
+  #cw-body label{display:block;font-size:13px;font-weight:600;color:#111817;margin:10px 0 4px}
+  #cw-body input,#cw-body textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d5d8d7;border-radius:8px;font:inherit;font-size:14px}
+  #cw-body textarea{min-height:90px;resize:vertical}
+  #cw-send{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:#E5391F;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+  #cw-send:disabled{opacity:.6}
+  #cw-msg{margin-top:10px;font-size:14px;text-align:center}
+</style>
+
+<button id="cw-btn" aria-label="Contact us">💬</button>
+
+<div id="cw-panel" role="dialog" aria-label="Contact us">
+  <div id="cw-head">
+    <h3>Hi there!</h3>
+    <p>How can we help? We're here for you.</p>
+  </div>
+  <div id="cw-body">
+    <label for="cw-email">Your email</label>
+    <input id="cw-email" type="email" placeholder="you@example.com">
+    <label for="cw-text">Message</label>
+    <textarea id="cw-text" placeholder="Write your message..."></textarea>
+    <button id="cw-send">Send Message</button>
+    <div id="cw-msg"></div>
+  </div>
+</div>
+
+<script>
+  // এখানে আপনার Formspree লিংক বসান (যেমন https://formspree.io/f/abcdwxyz)
+  var CW_ENDPOINT = "https://formspree.io/f/moewqkvy";
+
+  var panel = document.getElementById("cw-panel");
+  document.getElementById("cw-btn").onclick = function () {
+    panel.classList.toggle("open");
+  };
+
+  document.getElementById("cw-send").onclick = function () {
+    var email = document.getElementById("cw-email").value.trim();
+    var text = document.getElementById("cw-text").value.trim();
+    var msg = document.getElementById("cw-msg");
+    var btn = this;
+    if (!email || !text) { msg.style.color = "#E5391F"; msg.textContent = "Please fill both fields."; return; }
+    btn.disabled = true; msg.style.color = "#111817"; msg.textContent = "Sending...";
+    fetch(CW_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ email: email, message: text })
+    }).then(function (r) {
+      if (r.ok) {
+        msg.style.color = "#1a7f37"; msg.textContent = "Thanks! We'll reply soon.";
+        document.getElementById("cw-email").value = ""; document.getElementById("cw-text").value = "";
+      } else { throw new Error(); }
+    }).catch(function () {
+      msg.style.color = "#E5391F"; msg.textContent = "Something went wrong. Please try again.";
+    }).then(function () { btn.disabled = false; });
+  };
+</script>
+  
 </body>
 </html>
