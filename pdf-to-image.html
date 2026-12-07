@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to Image Converter (JPG, PNG) | Free, No Upload | ImgFix</title>
+<meta name="description" content="Convert PDF pages to JPG or PNG images online for free. No upload, no sign-up. Works on phone.">
+<link rel="canonical" href="https://imgfix.in/pdf-to-image.html">
+<style>
+:root{--bg:#eef1f0;--card:#fff;--text:#101716;--muted:#5b6865;--line:#d6dddb;--accent:#e5391f}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1211;--card:#141b1a;--text:#eef2f1;--muted:#9aa8a5;--line:#2a3533;--accent:#ff5a3c}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:auto;padding:28px 18px 60px}
+a{color:var(--accent)}
+.top{font-weight:800;text-decoration:none;color:var(--text);font-size:20px}
+.top b{color:var(--accent)}
+h1{font-size:clamp(30px,7vw,42px);line-height:1.1;letter-spacing:-.03em;margin:16px 0 6px}
+p{color:var(--muted)}
+.box{background:var(--card);border-radius:14px;padding:34px 16px;text-align:center;margin:20px 0}
+.btn{border:0;border-radius:10px;padding:14px 24px;background:var(--accent);color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.5}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+select{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:16px system-ui}
+#msg{margin-top:14px;font-size:15px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:20px}
+.pg{background:var(--card);border-radius:10px;padding:8px;text-align:center}
+.pg img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+.pg a{display:block;margin-top:8px;padding:8px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font:600 14px system-ui}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3735431865669586" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<a class="top" href="/">Img<b>Fix</b></a>
+<h1>PDF to Image</h1>
+<p>Convert every page of a PDF into JPG or PNG. Your file stays on your device; nothing is uploaded.</p>
+
+<div class="box">
+  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+  <button class="btn" id="pick" type="button">Select PDF</button>
+  <p style="margin:12px 0 0" id="fname">or drag and drop a PDF here</p>
+</div>
+
+<div id="opts" style="display:none">
+  <label for="fmt">Format</label>
+  <select id="fmt">
+    <option value="image/jpeg">JPG (smaller file)</option>
+    <option value="image/png">PNG (best quality)</option>
+  </select>
+  <label for="scale">Quality</label>
+  <select id="scale">
+    <option value="1.5">Normal</option>
+    <option value="2" selected>High</option>
+    <option value="3">Very high (big files)</option>
+  </select>
+  <button class="btn" id="go" type="button" style="margin-top:20px">Convert</button>
+  <div id="msg"></div>
+</div>
+
+<div id="zipwrap" style="display:none;margin-top:16px"><button class="btn" id="zip" type="button">Download all (ZIP)</button></div>
+<div class="grid" id="grid"></div>
+
+<hr>
+<p><a href="/">← Back to ImgFix</a> · <a href="/image-to-pdf.html">Image to PDF</a></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+var $=function(i){return document.getElementById(i)};
+var pdfFile=null,outputs=[];
+
+$("pick").onclick=function(){$("file").click()};
+$("file").onchange=function(){setFile(this.files[0]);this.value=""};
+["dragover","drop"].forEach(function(ev){
+  document.body.addEventListener(ev,function(e){
+    e.preventDefault();
+    if(ev==="drop")setFile(e.dataTransfer.files[0]);
+  });
+});
+
+function setFile(f){
+  if(!f)return;
+  if(f.type!=="application/pdf"&&!/\.pdf$/i.test(f.name)){$("fname").textContent="Please choose a PDF file.";return}
+  pdfFile=f;
+  $("fname").textContent=f.name;
+  $("opts").style.display="block";
+  $("grid").innerHTML="";$("zipwrap").style.display="none";$("msg").textContent="";
+}
+
+$("go").onclick=async function(){
+  if(!pdfFile)return;
+  var btn=this,msg=$("msg"),grid=$("grid");
+  btn.disabled=true;grid.innerHTML="";outputs=[];$("zipwrap").style.display="none";
+  var mime=$("fmt").value,ext=mime==="image/png"?"png":"jpg",scale=parseFloat($("scale").value);
+  try{
+    msg.textContent="Reading PDF...";
+    var data=await pdfFile.arrayBuffer();
+    var pdf=await pdfjsLib.getDocument({data:data}).promise;
+    for(var i=1;i<=pdf.numPages;i++){
+      msg.textContent="Converting page "+i+" of "+pdf.numPages+"...";
+      var page=await pdf.getPage(i);
+      var vp=page.getViewport({scale:scale});
+      var c=document.createElement("canvas");
+      c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+      var x=c.getContext("2d");
+      x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+      await page.render({canvasContext:x,viewport:vp}).promise;
+      var blob=await new Promise(function(r){c.toBlob(r,mime,0.92)});
+      var name="imgfix-page-"+i+"."+ext,url=URL.createObjectURL(blob);
+      outputs.push({name:name,blob:blob});
+      var d=document.createElement("div");d.className="pg";
+      d.innerHTML='<img src="'+url+'" alt="Page '+i+'"><a href="'+url+'" download="'+name+'">Download page '+i+'</a>';
+      grid.appendChild(d);
+      c.width=c.height=0;
+    }
+    msg.textContent="Done! "+pdf.numPages+" page(s) converted.";
+    if(outputs.length>1)$("zipwrap").style.display="block";
+  }catch(e){
+    msg.textContent="Could not read this PDF. It may be password-protected or damaged.";
+  }
+  btn.disabled=false;
+};
+
+$("zip").onclick=async function(){
+  var btn=this;btn.disabled=true;btn.textContent="Creating ZIP...";
+  var z=new JSZip();
+  outputs.forEach(function(o){z.file(o.name,o.blob)});
+  var b=await z.generateAsync({type:"blob"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="imgfix-pages.zip";
+  document.body.appendChild(a);a.click();a.remove();
+  btn.disabled=false;btn.textContent="Download all (ZIP)";
+};
+</script>
+</body>
+</html>

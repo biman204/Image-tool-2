@@ -38,6 +38,8 @@ button{border:0;border-radius:10px;padding:11px 18px;background:var(--accent);co
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.5;cursor:not-allowed}
 nav button{background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px}
+nav a{display:flex;align-items:center;box-sizing:border-box;min-height:40px;background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px;font:700 15px system-ui;text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--text)}
 nav button.active{background:var(--ink);color:var(--bg)}
 main{max-width:860px;margin:auto;padding:44px 16px 50px}
 h1{text-align:left;font-size:clamp(36px,9vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 12px}
@@ -130,7 +132,7 @@ select,input[type=number]{min-height:46px}
 .item-actions button,.chips button{min-height:42px}
 .item-actions .dl{flex:1 1 100%;font-size:16px;min-height:48px}
 nav button{min-height:40px}
-@media(max-width:480px){nav button{padding:8px 11px;font-size:14px}.logo{font-size:19px}.bar{gap:12px}}
+@media(max-width:480px){nav button{padding:8px 11px;font-size:14px}nav a{padding:8px 11px;font-size:14px}.logo{font-size:19px}.bar{gap:12px}}
 </style>
 <script>try{var _t=localStorage.getItem("imgfix-theme");if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ImgFix", "url": "https://imgfix.in/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
@@ -140,7 +142,7 @@ nav button{min-height:40px}
 <body>
 <div id="bar"></div>
 <header><div class="bar"><div class="logo"><span class="mark"></span>Img<b>Fix</b></div><nav id="nav">
-<button data-tab="resize" class="active">Resize</button><button data-tab="crop">Crop</button><button data-tab="compress">Compress</button><button data-tab="convert">Convert</button>
+<button data-tab="resize" class="active">Resize</button><button data-tab="crop">Crop</button><button data-tab="compress">Compress</button><button data-tab="convert">Convert</button><a href="/image-to-pdf.html">Image to PDF</a><a href="/pdf-to-image.html">PDF to Image</a>
 </nav><button class="tgl" id="theme" type="button" aria-label="Switch light or dark mode">◐</button></div></header>
 <main>
 <h1 id="title">Image Resizer</h1><p class="sub" id="subtitle">Resize images online for free.</p>
@@ -189,7 +191,7 @@ nav button{min-height:40px}
 <details><summary>Which formats are supported?</summary><p>You can open common image types such as JPG, PNG and WebP, and save results as JPG, PNG or WebP.</p></details>
 <details><summary>Why did my PNG become a JPG?</summary><p>PNG file size can’t be reduced by lowering quality, so when you resize by KB, PNG images are saved as JPG.</p></details>
 </section>
-<section class="info" style="padding-top:0"><h2>More free tools</h2><ul><li><a style="color:var(--accent)" href="/resize-image-to-20kb.html">Resize Image to 20KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-50kb.html">Resize Image to 50KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-100kb.html">Resize Image to 100KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-200kb.html">Resize Image to 200KB</a></li><li><a style="color:var(--accent)" href="/signature-resize-20kb.html">Resize Signature Image to 20KB</a></li><li><a style="color:var(--accent)" href="/compress-image.html">Compress Image Online</a></li><li><a style="color:var(--accent)" href="/png-to-jpg.html">PNG to JPG Converter</a></li><li><a style="color:var(--accent)" href="/resize-for-online-forms.html">Resize Photo or Signature for Online Forms</a></li></ul></section>
+<section class="info" style="padding-top:0"><h2>More free tools</h2><ul><li><a style="color:var(--accent)" href="/resize-image-to-20kb.html">Resize Image to 20KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-50kb.html">Resize Image to 50KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-100kb.html">Resize Image to 100KB</a></li><li><a style="color:var(--accent)" href="/resize-image-to-200kb.html">Resize Image to 200KB</a></li><li><a style="color:var(--accent)" href="/signature-resize-20kb.html">Resize Signature Image to 20KB</a></li><li><a style="color:var(--accent)" href="/image-to-pdf.html">Image to PDF Converter</a></li><li><a style="color:var(--accent)" href="/pdf-to-image.html">PDF to Image Converter</a></li><li><a style="color:var(--accent)" href="/compress-image.html">Compress Image Online</a></li><li><a style="color:var(--accent)" href="/png-to-jpg.html">PNG to JPG Converter</a></li><li><a style="color:var(--accent)" href="/resize-for-online-forms.html">Resize Photo or Signature for Online Forms</a></li></ul></section>
 <footer>ImgFix · Runs entirely in your browser. Your images are never uploaded. · <a href="/about.html" style="color:inherit">About</a> · <a href="/contact.html" style="color:inherit">Contact</a> · <a href="/privacy.html" style="color:inherit">Privacy Policy</a></footer>
 <div id="dock" hidden><button class="dk" id="dAdd" type="button" aria-label="Add more images">+</button><button class="dk" id="dClear" type="button" aria-label="Remove all images">🗑</button><button class="dk" id="dSet" type="button" aria-label="Show or hide settings">⚙</button><button id="dGo" type="button">Resize Images</button></div>
 <div class="crop-modal" id="cropModal" hidden><div class="crop-panel">
